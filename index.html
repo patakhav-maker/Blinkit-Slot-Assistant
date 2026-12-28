@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blinkit Slot Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f7e900">
+</head>
+<body>
+
+  <header>
+    <h1>⚡ Slot Assistant</h1>
+    <p>Your personal slot monitor</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Monitoring Dashboard</h2>
+      <p>Warehouse: Faridabad - Feeder</p>
+      <p>Shift: Part-time</p>
+      <hr>
+      <h3>Preferred Slots</h3>
+
+      <p>☀️ 09:00 AM – 01:00 PM</p>
+      <p>☀️ 02:00 PM – 06:00 PM</p>
+      <hr>
+
+<h3>Slot Availability</h3>
+
+<div class="slot-box">
+  <p>09:00 AM - 01:00 PM</p>
+  <span id="slot1">Waiting for check</span>
+</div>
+
+<div class="slot-box">
+  <p>02:00 PM - 06:00 PM</p>
+  <span id="slot2">Waiting for check</span>
+</div>
+
+<button id="checkBtn">Check Demo Status</button>
+      <button id="notifyBtn">
+  Test Phone Notification 🔔
+</button>
+      <button id="startBtn">Start Monitoring</button>
+
+<button id="stopBtn">Stop Monitoring</button>
+
+<p class="status" id="monitorStatus">
+  Monitoring stopped
+</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function() {
+        console.log("Service Worker Registered!");
+      })
+      .catch(function(error) {
+        console.log("Registration failed:", error);
+      });
+  });
+}
+</script>
+</body>
+</html>
