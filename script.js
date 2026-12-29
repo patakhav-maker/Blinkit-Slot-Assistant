@@ -80,12 +80,7 @@ notifyBtn.onclick = async function() {
   }
 };
 
-// Multiple date selection
-const dateInput = document.getElementById("dateInput");
-const addDateBtn = document.getElementById("addDateBtn");
-const selectedDatesBox = document.getElementById("selectedDates");
-
-
+// Multiple date select
 const dateInput = document.getElementById("dateInput");
 const addDateBtn = document.getElementById("addDateBtn");
 const selectedDatesBox = document.getElementById("selectedDates");
