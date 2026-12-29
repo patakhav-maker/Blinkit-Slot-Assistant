@@ -1,10 +1,10 @@
-const CACHE_NAME = "blinkit-assistant-v2";
+
+const CACHE_NAME = "blinkit-assistant-v3";
 
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
-  "./script.js",
   "./manifest.json"
 ];
 
@@ -31,7 +31,13 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method === "GET") {
+  const url = new URL(event.request.url);
+
+  if (
+    event.request.method === "GET" &&
+    url.origin === self.location.origin &&
+    !url.pathname.endsWith("/script.js")
+  ) {
     event.respondWith(
       caches.match(event.request).then(cached => {
         return cached || fetch(event.request);
