@@ -78,4 +78,3 @@ notifyBtn.onclick = async function() {
     alert("Please allow notifications.");
   }
 };
-
