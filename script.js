@@ -7,6 +7,7 @@ const checkBtn = document.getElementById("checkBtn");
 
 let monitoringTimer = null;
 
+// Notification function
 async function sendNotification(message) {
   try {
     if (Notification.permission !== "granted") return;
@@ -25,6 +26,7 @@ async function sendNotification(message) {
   }
 }
 
+// Start monitoring
 startBtn.addEventListener("click", function() {
   if (monitoringTimer !== null) return;
 
@@ -32,20 +34,14 @@ startBtn.addEventListener("click", function() {
   status.style.background = "#d9fbe5";
   status.style.color = "#16803c";
 
-  monitoringTimer = setInterval(async function() {
+  monitoringTimer = setInterval(function() {
+    status.innerText = "Automatic demo check completed!";
 
-  status.innerText = "Automatic demo check completed!";
+    sendNotification("Automatic demo check completed! 🔔");
+  }, 30000);
+});
 
-  try {
-    await sendNotification(
-      "Automatic demo check completed! 🔔"
-    );
-  } catch (error) {
-    alert(error.message);
-  }
-
-}, 30000);
-
+// Stop monitoring
 stopBtn.addEventListener("click", function() {
   clearInterval(monitoringTimer);
   monitoringTimer = null;
@@ -55,6 +51,7 @@ stopBtn.addEventListener("click", function() {
   status.style.color = "#9a6500";
 });
 
+// Demo status
 checkBtn.onclick = function() {
   document.getElementById("slot1").innerText =
     "Demo: Availability not connected";
@@ -63,6 +60,7 @@ checkBtn.onclick = function() {
     "Demo: Availability not connected";
 };
 
+// Test notification
 notifyBtn.onclick = async function() {
   if (!("Notification" in window)) {
     alert("Notifications not supported");
@@ -76,14 +74,13 @@ notifyBtn.onclick = async function() {
   }
 
   if (permission === "granted") {
-    await sendNotification(
-      "Your test notification is working! 🔔"
-    );
+    await sendNotification("Your test notification is working! 🔔");
   } else {
     alert("Please allow notifications.");
   }
 };
-  
+
+// Multiple date selection
 const dateInput = document.getElementById("dateInput");
 const addDateBtn = document.getElementById("addDateBtn");
 const selectedDatesBox = document.getElementById("selectedDates");
@@ -108,6 +105,7 @@ addDateBtn.addEventListener("click", function() {
   dateInput.value = "";
 });
 
+// Display selected dates
 function showSelectedDates() {
   selectedDatesBox.innerHTML = "";
 
@@ -127,4 +125,3 @@ function showSelectedDates() {
     selectedDatesBox.appendChild(item);
   });
 }
-
