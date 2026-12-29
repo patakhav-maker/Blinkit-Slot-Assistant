@@ -24,6 +24,7 @@ document.getElementById("checkBtn").onclick = function() {
     "Demo: Availability not connected";
 
 };
+
 const notifyBtn = document.getElementById("notifyBtn");
 
 notifyBtn.onclick = async function() {
@@ -39,14 +40,30 @@ notifyBtn.onclick = async function() {
     permission = await Notification.requestPermission();
   }
 
-  if (permission === "granted") {
-
-    new Notification("Blinkit Slot Assistant", {
-      body: "Your notification system is working! 🔔"
-    });
-
-  } else {
+  if (permission !== "granted") {
     alert("Please allow notification permission.");
+    return;
+  }
+
+  if (!("serviceWorker" in navigator)) {
+    alert("Service Worker is not supported.");
+    return;
+  }
+
+  try {
+    const registration = await navigator.serviceWorker.ready;
+
+    await registration.showNotification(
+      "Blinkit Slot Assistant 🔔",
+      {
+        body: "Congratulations! Your test notification is working.",
+        tag: "test-notification"
+      }
+    );
+
+  } catch (error) {
+    alert("Notification error: " + error.message);
+    console.log(error);
   }
 
 };
