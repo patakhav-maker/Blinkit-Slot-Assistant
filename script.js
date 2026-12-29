@@ -85,7 +85,69 @@ const dateInput = document.getElementById("dateInput");
 const addDateBtn = document.getElementById("addDateBtn");
 const selectedDatesBox = document.getElementById("selectedDates");
 
-let selectedDates = [];
+
+const dateInput = document.getElementById("dateInput");
+const addDateBtn = document.getElementById("addDateBtn");
+const selectedDatesBox = document.getElementById("selectedDates");
+
+// Load previously saved dates
+let selectedDates = JSON.parse(
+  localStorage.getItem("blinkitSelectedDates") || "[]"
+);
+
+// Save dates
+function saveDates() {
+  localStorage.setItem(
+    "blinkitSelectedDates",
+    JSON.stringify(selectedDates)
+  );
+}
+
+// Add date
+addDateBtn.addEventListener("click", function() {
+  const date = dateInput.value;
+
+  if (!date) {
+    alert("Please select a date first!");
+    return;
+  }
+
+  if (selectedDates.includes(date)) {
+    alert("This date is already added!");
+    return;
+  }
+
+  selectedDates.push(date);
+  saveDates();
+  showSelectedDates();
+  dateInput.value = "";
+});
+
+// Display dates
+function showSelectedDates() {
+  selectedDatesBox.innerHTML = "";
+
+  selectedDates.forEach(function(date) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <span>${date}</span>
+      <button type="button">Remove</button>
+    `;
+
+    item.querySelector("button").addEventListener("click", function() {
+      selectedDates = selectedDates.filter(d => d !== date);
+      saveDates();
+      showSelectedDates();
+    });
+
+    selectedDatesBox.appendChild(item);
+  });
+}
+
+// Show saved dates when website opens
+showSelectedDates();
+
 
 addDateBtn.addEventListener("click", function() {
   const date = dateInput.value;
