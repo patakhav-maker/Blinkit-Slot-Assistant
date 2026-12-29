@@ -83,3 +83,48 @@ notifyBtn.onclick = async function() {
     alert("Please allow notifications.");
   }
 };
+  
+const dateInput = document.getElementById("dateInput");
+const addDateBtn = document.getElementById("addDateBtn");
+const selectedDatesBox = document.getElementById("selectedDates");
+
+let selectedDates = [];
+
+addDateBtn.addEventListener("click", function() {
+  const date = dateInput.value;
+
+  if (!date) {
+    alert("Please select a date first!");
+    return;
+  }
+
+  if (selectedDates.includes(date)) {
+    alert("This date is already added!");
+    return;
+  }
+
+  selectedDates.push(date);
+  showSelectedDates();
+  dateInput.value = "";
+});
+
+function showSelectedDates() {
+  selectedDatesBox.innerHTML = "";
+
+  selectedDates.forEach(function(date) {
+    const item = document.createElement("div");
+
+    item.innerHTML = `
+      <span>${date}</span>
+      <button type="button">Remove</button>
+    `;
+
+    item.querySelector("button").addEventListener("click", function() {
+      selectedDates = selectedDates.filter(d => d !== date);
+      showSelectedDates();
+    });
+
+    selectedDatesBox.appendChild(item);
+  });
+}
+
