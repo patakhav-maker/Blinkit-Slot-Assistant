@@ -32,14 +32,19 @@ startBtn.addEventListener("click", function() {
   status.style.background = "#d9fbe5";
   status.style.color = "#16803c";
 
-  monitoringTimer = setInterval(function() {
-    status.innerText = "Demo check completed - No real data connected";
+  monitoringTimer = setInterval(async function() {
 
-    sendNotification(
-      "Automatic demo check completed. Real Blinkit data is not connected."
+  status.innerText = "Automatic demo check completed!";
+
+  try {
+    await sendNotification(
+      "Automatic demo check completed! 🔔"
     );
-  }, 30000);
-});
+  } catch (error) {
+    alert(error.message);
+  }
+
+}, 30000);
 
 stopBtn.addEventListener("click", function() {
   clearInterval(monitoringTimer);
