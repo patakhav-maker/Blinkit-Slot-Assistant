@@ -1,4 +1,4 @@
-
+alert("JavaScript Loaded Successfully!");
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const status = document.getElementById("monitorStatus");
