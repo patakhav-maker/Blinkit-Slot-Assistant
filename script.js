@@ -53,6 +53,7 @@ notifyBtn.onclick = async function() {
   try {
     alert("Button clicked! Notification test started.");
     const registration = await navigator.serviceWorker.ready;
+    
     alert("Service Worker is ready!");
 
     await registration.showNotification(
