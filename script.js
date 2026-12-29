@@ -1,36 +1,66 @@
 
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
-
 const status = document.getElementById("monitorStatus");
+const notifyBtn = document.getElementById("notifyBtn");
+const checkBtn = document.getElementById("checkBtn");
+
+let monitoringTimer = null;
+
+async function sendNotification(message) {
+  try {
+    if (Notification.permission !== "granted") return;
+
+    const registration = await navigator.serviceWorker.ready;
+
+    await registration.showNotification(
+      "Blinkit Slot Assistant 🔔",
+      {
+        body: message,
+        tag: "demo-slot-check"
+      }
+    );
+  } catch (error) {
+    console.log("Notification error:", error);
+  }
+}
 
 startBtn.addEventListener("click", function() {
-  status.innerText = "Monitoring started (Demo)";
+  if (monitoringTimer !== null) return;
+
+  status.innerText = "Demo monitoring started";
   status.style.background = "#d9fbe5";
   status.style.color = "#16803c";
+
+  monitoringTimer = setInterval(function() {
+    status.innerText = "Demo check completed - No real data connected";
+
+    sendNotification(
+      "Automatic demo check completed. Real Blinkit data is not connected."
+    );
+  }, 30000);
 });
 
 stopBtn.addEventListener("click", function() {
+  clearInterval(monitoringTimer);
+  monitoringTimer = null;
+
   status.innerText = "Monitoring stopped";
   status.style.background = "#fff4d6";
   status.style.color = "#9a6500";
 });
-document.getElementById("checkBtn").onclick = function() {
 
+checkBtn.onclick = function() {
   document.getElementById("slot1").innerText =
     "Demo: Availability not connected";
 
   document.getElementById("slot2").innerText =
     "Demo: Availability not connected";
-
 };
 
-const notifyBtn = document.getElementById("notifyBtn");
-
 notifyBtn.onclick = async function() {
-
   if (!("Notification" in window)) {
-    alert("Notifications are not supported");
+    alert("Notifications not supported");
     return;
   }
 
@@ -40,33 +70,12 @@ notifyBtn.onclick = async function() {
     permission = await Notification.requestPermission();
   }
 
-  if (permission !== "granted") {
-    alert("Please allow notification permission.");
-    return;
-  }
-
-  if (!("serviceWorker" in navigator)) {
-    alert("Service Worker is not supported.");
-    return;
-  }
-
-  try {
-    alert("Button clicked! Notification test started.");
-    const registration = await navigator.serviceWorker.ready;
-    
-    alert("Service Worker is ready!");
-
-    await registration.showNotification(
-      "Blinkit Slot Assistant 🔔",
-      {
-        body: "Congratulations! Your test notification is working.",
-        tag: "test-notification"
-      }
+  if (permission === "granted") {
+    await sendNotification(
+      "Your test notification is working! 🔔"
     );
-
-  } catch (error) {
-    alert("Notification error: " + error.message);
-    console.log(error);
+  } else {
+    alert("Please allow notifications.");
   }
-
 };
+
