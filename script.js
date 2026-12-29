@@ -80,7 +80,12 @@ notifyBtn.onclick = async function() {
   }
 };
 
-// Multiple date select
+// Multiple date selection
+const dateInput = document.getElementById("dateInput");
+const addDateBtn = document.getElementById("addDateBtn");
+const selectedDatesBox = document.getElementById("selectedDates");
+
+
 const dateInput = document.getElementById("dateInput");
 const addDateBtn = document.getElementById("addDateBtn");
 const selectedDatesBox = document.getElementById("selectedDates");
@@ -182,3 +187,40 @@ function showSelectedDates() {
     selectedDatesBox.appendChild(item);
   });
 }
+
+// Preferred Shift Selection
+
+const shift1Checkbox = document.getElementById("shift1");
+const shift2Checkbox = document.getElementById("shift2");
+
+// Load saved shifts
+const savedShifts = JSON.parse(
+  localStorage.getItem("blinkitPreferredShifts") || "[]"
+);
+
+// Restore previous selection
+shift1Checkbox.checked = savedShifts.includes("09AM-01PM");
+shift2Checkbox.checked = savedShifts.includes("02PM-06PM");
+
+// Save selected shifts
+function savePreferredShifts() {
+  let shifts = [];
+
+  if (shift1Checkbox.checked) {
+    shifts.push("09AM-01PM");
+  }
+
+  if (shift2Checkbox.checked) {
+    shifts.push("02PM-06PM");
+  }
+
+  localStorage.setItem(
+    "blinkitPreferredShifts",
+    JSON.stringify(shifts)
+  );
+}
+
+// Listen for changes
+shift1Checkbox.addEventListener("change", savePreferredShifts);
+shift2Checkbox.addEventListener("change", savePreferredShifts);
+
