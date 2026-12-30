@@ -185,3 +185,39 @@ function savePreferredShifts() {
 
 shift1Checkbox.addEventListener("change", savePreferredShifts);
 shift2Checkbox.addEventListener("change", savePreferredShifts);
+
+// DATE-WISE SHIFT DASHBOARD
+
+const dateShiftDashboard = document.getElementById("dateShiftDashboard");
+
+function showDateShiftDashboard() {
+  dateShiftDashboard.innerHTML = "";
+
+  if (selectedDates.length === 0) {
+    dateShiftDashboard.innerHTML =
+      "<p>Please add a monitoring date first.</p>";
+    return;
+  }
+
+  selectedDates.forEach(function(date) {
+    const dateCard = document.createElement("div");
+    dateCard.className = "date-shift-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "📅 " + date;
+
+    const shiftOne = document.createElement("p");
+    shiftOne.textContent = "☀️ 09 AM - 01 PM: Waiting";
+
+    const shiftTwo = document.createElement("p");
+    shiftTwo.textContent = "☀️ 02 PM - 06 PM: Waiting";
+
+    dateCard.appendChild(heading);
+    dateCard.appendChild(shiftOne);
+    dateCard.appendChild(shiftTwo);
+
+    dateShiftDashboard.appendChild(dateCard);
+  });
+}
+
+showDateShiftDashboard();
