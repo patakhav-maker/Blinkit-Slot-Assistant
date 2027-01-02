@@ -532,4 +532,50 @@ button:hover {
   cursor: pointer;
 }
 
+/* STATISTICS DASHBOARD */
+
+#statisticsDashboard {
+  background: #1b1c22;
+  border: 1px solid #393a43;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+#statisticsDashboard h3 {
+  color: #f7e900;
+  margin: 0 0 18px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: #292a31;
+  border: 1px solid #41424b;
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.stat-card span {
+  color: #aaaab3;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  color: #f7e900;
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+@media (min-width: 650px) {
+  .statistics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
 
