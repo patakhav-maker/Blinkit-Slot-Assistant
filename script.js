@@ -15,6 +15,69 @@ const shift2Checkbox = document.getElementById("shift2");
 const dateShiftDashboard =
   document.getElementById("dateShiftDashboard");
 
+// STATISTICS DASHBOARD
+
+const statisticsBox = document.createElement("div");
+statisticsBox.id = "statisticsDashboard";
+
+statisticsBox.innerHTML = `
+  <h3>📊 Slot Statistics</h3>
+
+  <div class="statistics-grid">
+
+    <div class="stat-card">
+      <span>Total Dates</span>
+      <h2 id="totalDatesCount">0</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Available</span>
+      <h2 id="availableCount">0</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Booked</span>
+      <h2 id="bookedCount">0</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Slot Full</span>
+      <h2 id="fullCount">0</h2>
+    </div>
+
+  </div>
+`;
+
+dateShiftDashboard.parentNode.insertBefore(
+  statisticsBox,
+  dateShiftDashboard
+);
+
+function updateStatistics() {
+  let available = 0;
+  let booked = 0;
+  let full = 0;
+
+  Object.values(shiftStatuses).forEach(function(value) {
+    if (value === "Available") available++;
+    if (value === "Booked") booked++;
+    if (value === "Slot Full") full++;
+  });
+
+  document.getElementById("totalDatesCount").textContent =
+    selectedDates.length;
+
+  document.getElementById("availableCount").textContent =
+    available;
+
+  document.getElementById("bookedCount").textContent =
+    booked;
+
+  document.getElementById("fullCount").textContent =
+    full;
+}
+
+
 // MONITORING
 
 let monitoringTimer = null;
