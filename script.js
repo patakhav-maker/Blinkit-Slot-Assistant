@@ -393,3 +393,114 @@ showSelectedDates();
 showDateShiftDashboard();
 
 console.log("Slot Assistant loaded successfully!");
+
+// SHIFT REMINDER SYSTEM
+
+const reminderToggle = document.getElementById("reminderToggle");
+const reminderStatus = document.getElementById("reminderStatus");
+
+let reminderEnabled =
+  localStorage.getItem("blinkitReminderEnabled") === "true";
+
+function updateReminderButton() {
+  reminderToggle.textContent = reminderEnabled
+    ? "Disable Shift Reminder"
+    : "Enable Shift Reminder";
+
+  reminderStatus.textContent = reminderEnabled
+    ? "Reminder is ON 🔔"
+    : "Reminder is currently OFF";
+}
+
+reminderToggle.addEventListener("click", async function() {
+  if (!reminderEnabled) {
+    if (!("Notification" in window)) {
+      reminderStatus.textContent = "Notifications are not supported.";
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      reminderStatus.textContent = "Please allow notifications.";
+      return;
+    }
+
+    reminderEnabled = true;
+  } else {
+    reminderEnabled = false;
+  }
+
+  localStorage.setItem(
+    "blinkitReminderEnabled",
+    reminderEnabled
+  );
+
+  updateReminderButton();
+});
+
+function checkShiftReminders() {
+  if (!reminderEnabled || Notification.permission !== "granted") {
+    return;
+  }
+
+  const now = new Date();
+
+  selectedDates.forEach(function(dateString) {
+    const parts = dateString.split("-").map(Number);
+
+    const shifts = [
+      {
+        id: "shift1",
+        hour: 9,
+        minute: 0,
+        name: "09 AM - 01 PM"
+      },
+      {
+        id: "shift2",
+        hour: 14,
+        minute: 0,
+        name: "02 PM - 06 PM"
+      }
+    ];
+
+    shifts.forEach(function(shift) {
+      const checkbox = shift.id === "shift1"
+        ? shift1Checkbox
+        : shift2Checkbox;
+
+      if (!checkbox.checked) return;
+
+      const shiftStart = new Date(
+        parts[0],
+        parts[1] - 1,
+        parts[2],
+        shift.hour,
+        shift.minute
+      );
+
+      const reminderTime = shiftStart.getTime() - 30 * 60 * 1000;
+      const currentTime = now.getTime();
+
+      const reminderKey =
+        "blinkitReminderSent_" + dateString + "_" + shift.id;
+
+      if (
+        currentTime >= reminderTime &&
+        currentTime < reminderTime + 60 * 1000 &&
+        !localStorage.getItem(reminderKey)
+      ) {
+        sendNotification(
+          "Your Blinkit shift " + shift.name +
+          " starts in 30 minutes!"
+        );
+
+        localStorage.setItem(reminderKey, "true");
+      }
+    });
+  });
+}
+
+updateReminderButton();
+
+setInterval(checkShiftReminders, 15000);
