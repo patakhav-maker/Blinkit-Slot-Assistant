@@ -290,6 +290,7 @@ function createShiftRow(date, shiftId, shiftName) {
     saveShiftStatuses();
     updateStatusColor();
   });
+  updateStatistics();
 
   row.appendChild(label);
   row.appendChild(select);
