@@ -332,3 +332,68 @@ button:hover {
   }
 }
 
+/* STEP 3 - PREMIUM SHIFT DASHBOARD */
+
+.date-shift-card {
+  background: linear-gradient(145deg, #25262e, #1b1c22);
+  border: 1px solid #3b3c46;
+  border-left: 4px solid #f7e900;
+  border-radius: 17px;
+  padding: 20px;
+  margin: 18px 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: 0.25s ease;
+}
+
+.date-shift-card:hover {
+  border-color: #777044;
+  border-left-color: #f7e900;
+  transform: translateY(-2px);
+}
+
+.date-shift-card h3 {
+  color: #f7e900;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.shift-status-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #383941;
+}
+
+.shift-status-row:last-child {
+  border-bottom: none;
+}
+
+.shift-status-row p {
+  font-size: 15px;
+  margin-bottom: 9px;
+  color: #eeeeef;
+}
+
+.status-select {
+  width: 100%;
+  max-width: 230px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .date-shift-card {
+    padding: 16px;
+  }
+
+  .date-shift-card h3 {
+    font-size: 17px;
+  }
+
+  .shift-status-row {
+    padding: 14px 0;
+  }
+}
+
+
