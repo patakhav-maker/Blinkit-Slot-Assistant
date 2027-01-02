@@ -479,7 +479,7 @@ function checkShiftReminders() {
         shift.minute
       );
 
-      const reminderTime = shiftStart.getTime() - 30 * 60 * 1000;
+      const reminderTime = shiftStart.getTime() - 1 * 60 * 1000;
       const currentTime = now.getTime();
 
       const reminderKey =
