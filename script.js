@@ -177,6 +177,7 @@ function saveShiftStatuses() {
 
 // DATE-WISE SHIFT DASHBOARD
 
+
 function createShiftRow(date, shiftId, shiftName) {
   const row = document.createElement("div");
   row.className = "shift-status-row";
@@ -204,9 +205,27 @@ function createShiftRow(date, shiftId, shiftName) {
 
   select.value = shiftStatuses[key] || "Waiting";
 
+  // UPDATE STATUS COLOUR
+  function updateStatusColor() {
+    select.className = "status-select";
+
+    if (select.value === "Waiting") {
+      select.classList.add("status-waiting");
+    } else if (select.value === "Available") {
+      select.classList.add("status-available");
+    } else if (select.value === "Booked") {
+      select.classList.add("status-booked");
+    } else if (select.value === "Slot Full") {
+      select.classList.add("status-full");
+    }
+  }
+
+  updateStatusColor();
+
   select.addEventListener("change", function() {
     shiftStatuses[key] = select.value;
     saveShiftStatuses();
+    updateStatusColor();
   });
 
   row.appendChild(label);
@@ -214,7 +233,6 @@ function createShiftRow(date, shiftId, shiftName) {
 
   return row;
 }
-
 function showDateShiftDashboard() {
   dateShiftDashboard.innerHTML = "";
 
