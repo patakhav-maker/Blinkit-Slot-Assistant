@@ -104,3 +104,56 @@ button:active {
   width: 100%;
   margin-top: 15px;
 }
+
+/* COLOURFUL SHIFT STATUS */
+
+.status-select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #cccccc;
+  margin: 5px 0 15px;
+  min-width: 145px;
+  cursor: pointer;
+}
+
+.status-waiting {
+  background: #eeeeee;
+  color: #555555;
+  border-color: #999999;
+}
+
+.status-available {
+  background: #d9fbe5;
+  color: #087a39;
+  border-color: #20a45a;
+}
+
+.status-booked {
+  background: #ffe0e0;
+  color: #c62828;
+  border-color: #e53935;
+}
+
+.status-full {
+  background: #fff0d6;
+  color: #a45b00;
+  border-color: #ed9b27;
+}
+
+.date-shift-card {
+  background: #f8f9fc;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 14px;
+  border: 1px solid #e1e5ee;
+}
+
+.date-shift-card h3 {
+  margin-top: 5px;
+}
+
+.shift-status-row p {
+  font-weight: 600;
+}
