@@ -270,3 +270,65 @@ button:hover {
     max-width: 220px;
   }
 }
+
+/* PREMIUM DATE BUTTONS */
+
+/* Add Date Button */
+#addDateBtn {
+  background: #f7e900;
+  color: #171717;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(247, 233, 0, 0.12);
+  transition: 0.2s ease;
+}
+
+#addDateBtn:hover {
+  background: #fff44d;
+  transform: translateY(-2px);
+}
+
+/* Remove Date Button */
+#selectedDates button {
+  background: #352126;
+  color: #ff7777;
+  border: 1px solid #79343c;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 10px;
+  transition: 0.2s ease;
+}
+
+#selectedDates button:hover {
+  background: #51272e;
+  border-color: #ff7777;
+}
+
+/* Date Input */
+#dateInput {
+  background: #24252c;
+  color: white;
+  border: 1px solid #494a54;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+/* Mobile button adjustment */
+@media (max-width: 600px) {
+  #addDateBtn {
+    padding: 14px 17px;
+    font-size: 14px;
+  }
+
+  #selectedDates button {
+    padding: 11px 14px;
+  }
+}
+
