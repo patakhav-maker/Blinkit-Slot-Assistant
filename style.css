@@ -577,5 +577,63 @@ button:hover {
   }
 }
 
+/* SHIFT REMINDER */
+
+#shiftReminder {
+  background: #1b1c22;
+  border: 1px solid #393a43;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+#shiftReminder h2 {
+  color: #f7e900;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+#shiftReminder p {
+  color: #aaaab3;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.reminder-info {
+  background: #292a31;
+  border: 1px solid #41424b;
+  padding: 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.reminder-info span {
+  color: #aaaab3;
+}
+
+.reminder-info strong {
+  color: #f7e900;
+}
+
+#reminderToggle {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #f7e900;
+  color: #111;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#reminderStatus {
+  margin-top: 12px;
+  margin-bottom: 0;
+  text-align: center;
+}
 
 
