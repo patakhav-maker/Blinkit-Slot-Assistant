@@ -5,7 +5,18 @@ const status = document.getElementById("monitorStatus");
 const notifyBtn = document.getElementById("notifyBtn");
 const checkBtn = document.getElementById("checkBtn");
 
-// Monitoring
+const dateInput = document.getElementById("dateInput");
+const addDateBtn = document.getElementById("addDateBtn");
+const selectedDatesBox = document.getElementById("selectedDates");
+
+const shift1Checkbox = document.getElementById("shift1");
+const shift2Checkbox = document.getElementById("shift2");
+
+const dateShiftDashboard =
+  document.getElementById("dateShiftDashboard");
+
+// MONITORING
+
 let monitoringTimer = null;
 
 async function sendNotification(message) {
@@ -76,11 +87,7 @@ notifyBtn.onclick = async function() {
   }
 };
 
-// DATE SELECTION AND SAVING
-
-const dateInput = document.getElementById("dateInput");
-const addDateBtn = document.getElementById("addDateBtn");
-const selectedDatesBox = document.getElementById("selectedDates");
+// LOAD SAVED DATES
 
 let selectedDates = [];
 
@@ -101,55 +108,7 @@ function saveDates() {
   );
 }
 
-function showSelectedDates() {
-  selectedDatesBox.innerHTML = "";
-
-  selectedDates.forEach(function(date) {
-    const item = document.createElement("div");
-    const dateText = document.createElement("span");
-    const removeBtn = document.createElement("button");
-
-    dateText.textContent = date;
-    removeBtn.textContent = "Remove";
-    removeBtn.type = "button";
-
-    removeBtn.addEventListener("click", function() {
-      selectedDates = selectedDates.filter(d => d !== date);
-      saveDates();
-      showSelectedDates();
-    });
-
-    item.appendChild(dateText);
-    item.appendChild(removeBtn);
-    selectedDatesBox.appendChild(item);
-  });
-}
-
-addDateBtn.addEventListener("click", function() {
-  const date = dateInput.value;
-
-  if (!date) {
-    alert("Please select a date first!");
-    return;
-  }
-
-  if (selectedDates.includes(date)) {
-    alert("This date is already added!");
-    return;
-  }
-
-  selectedDates.push(date);
-  saveDates();
-  showSelectedDates();
-  dateInput.value = "";
-});
-
-showSelectedDates();
-
-// PREFERRED SHIFT SAVING
-
-const shift1Checkbox = document.getElementById("shift1");
-const shift2Checkbox = document.getElementById("shift2");
+// LOAD SAVED SHIFTS
 
 let savedShifts = [];
 
@@ -163,8 +122,11 @@ try {
   savedShifts = [];
 }
 
-shift1Checkbox.checked = savedShifts.includes("09AM-01PM");
-shift2Checkbox.checkedShifts.includes("02PM-06PM");
+shift1Checkbox.checked =
+  savedShifts.includes("09AM-01PM");
+
+shift2Checkbox.checked =
+  savedShifts.includes("02PM-06PM");
 
 function savePreferredShifts() {
   const shifts = [];
@@ -186,12 +148,7 @@ function savePreferredShifts() {
 shift1Checkbox.addEventListener("change", savePreferredShifts);
 shift2Checkbox.addEventListener("change", savePreferredShifts);
 
-// DATE-WISE SHIFT DASHBOARD
-
-
-// DATE-WISE SHIFT DASHBOARD
-
-const dateShiftDashboard = document.getElementById("dateShiftDashboard");
+// LOAD SAVED SHIFT STATUSES
 
 let shiftStatuses = {};
 
@@ -217,6 +174,8 @@ function saveShiftStatuses() {
     JSON.stringify(shiftStatuses)
   );
 }
+
+// DATE-WISE SHIFT DASHBOARD
 
 function createShiftRow(date, shiftId, shiftName) {
   const row = document.createElement("div");
@@ -294,4 +253,61 @@ function showDateShiftDashboard() {
   });
 }
 
+// SHOW SAVED DATES
+
+function showSelectedDates() {
+  selectedDatesBox.innerHTML = "";
+
+  selectedDates.forEach(function(date) {
+    const item = document.createElement("div");
+    const dateText = document.createElement("span");
+    const removeBtn = document.createElement("button");
+
+    dateText.textContent = date;
+    removeBtn.textContent = "Remove";
+    removeBtn.type = "button";
+
+    removeBtn.addEventListener("click", function() {
+      selectedDates = selectedDates.filter(d => d !== date);
+
+      saveDates();
+      showSelectedDates();
+      showDateShiftDashboard();
+    });
+
+    item.appendChild(dateText);
+    item.appendChild(removeBtn);
+    selectedDatesBox.appendChild(item);
+  });
+}
+
+// ADD DATE
+
+addDateBtn.addEventListener("click", function() {
+  const date = dateInput.value;
+
+  if (!date) {
+    alert("Please select a date first!");
+    return;
+  }
+
+  if (selectedDates.includes(date)) {
+    alert("This date is already added!");
+    return;
+  }
+
+  selectedDates.push(date);
+
+  saveDates();
+  showSelectedDates();
+  showDateShiftDashboard();
+
+  dateInput.value = "";
+});
+
+// INITIAL DISPLAY
+
+showSelectedDates();
 showDateShiftDashboard();
+
+console.log("Slot Assistant loaded successfully!");
