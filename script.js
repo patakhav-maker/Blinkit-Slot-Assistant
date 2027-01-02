@@ -164,7 +164,7 @@ try {
 }
 
 shift1Checkbox.checked = savedShifts.includes("09AM-01PM");
-shift2Checkbox.checked = savedShifts.includes("02PM-06PM");
+shift2Checkbox.checkedShifts.includes("02PM-06PM");
 
 function savePreferredShifts() {
   const shifts = [];
@@ -188,14 +188,80 @@ shift2Checkbox.addEventListener("change", savePreferredShifts);
 
 // DATE-WISE SHIFT DASHBOARD
 
+
+// DATE-WISE SHIFT DASHBOARD
+
 const dateShiftDashboard = document.getElementById("dateShiftDashboard");
+
+let shiftStatuses = {};
+
+try {
+  shiftStatuses = JSON.parse(
+    localStorage.getItem("blinkitShiftStatuses") || "{}"
+  );
+
+  if (
+    !shiftStatuses ||
+    typeof shiftStatuses !== "object" ||
+    Array.isArray(shiftStatuses)
+  ) {
+    shiftStatuses = {};
+  }
+} catch (error) {
+  shiftStatuses = {};
+}
+
+function saveShiftStatuses() {
+  localStorage.setItem(
+    "blinkitShiftStatuses",
+    JSON.stringify(shiftStatuses)
+  );
+}
+
+function createShiftRow(date, shiftId, shiftName) {
+  const row = document.createElement("div");
+  row.className = "shift-status-row";
+
+  const label = document.createElement("p");
+  label.textContent = shiftName;
+
+  const select = document.createElement("select");
+
+  const options = [
+    "Waiting",
+    "Available",
+    "Booked",
+    "Slot Full"
+  ];
+
+  options.forEach(function(option) {
+    const item = document.createElement("option");
+    item.value = option;
+    item.textContent = option;
+    select.appendChild(item);
+  });
+
+  const key = date + "_" + shiftId;
+
+  select.value = shiftStatuses[key] || "Waiting";
+
+  select.addEventListener("change", function() {
+    shiftStatuses[key] = select.value;
+    saveShiftStatuses();
+  });
+
+  row.appendChild(label);
+  row.appendChild(select);
+
+  return row;
+}
 
 function showDateShiftDashboard() {
   dateShiftDashboard.innerHTML = "";
 
   if (selectedDates.length === 0) {
-    dateShiftDashboard.innerHTML =
-      "<p>Please add a monitoring date first.</p>";
+    dateShiftDashboard.textContent =
+      "Please add a monitoring date first.";
     return;
   }
 
@@ -206,15 +272,23 @@ function showDateShiftDashboard() {
     const heading = document.createElement("h3");
     heading.textContent = "📅 " + date;
 
-    const shiftOne = document.createElement("p");
-    shiftOne.textContent = "☀️ 09 AM - 01 PM: Waiting";
-
-    const shiftTwo = document.createElement("p");
-    shiftTwo.textContent = "☀️ 02 PM - 06 PM: Waiting";
-
     dateCard.appendChild(heading);
-    dateCard.appendChild(shiftOne);
-    dateCard.appendChild(shiftTwo);
+
+    dateCard.appendChild(
+      createShiftRow(
+        date,
+        "09AM-01PM",
+        "☀️ 09 AM - 01 PM"
+      )
+    );
+
+    dateCard.appendChild(
+      createShiftRow(
+        date,
+        "02PM-06PM",
+        "☀️ 02 PM - 06 PM"
+      )
+    );
 
     dateShiftDashboard.appendChild(dateCard);
   });
